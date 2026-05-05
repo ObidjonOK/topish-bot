@@ -26,7 +26,7 @@ router = Router(name="registration")
 @router.message(Reg.name, F.text)
 async def reg_name(msg: Message, state: FSMContext) -> None:
     data = await state.get_data()
-    lang = data.get("lang", "uz")
+    lang = data.get("lang", "ru")
     name = msg.text.strip()
     if not (1 <= len(name) <= 32):
         await msg.answer(t("name_too_long", lang))
@@ -40,11 +40,11 @@ async def reg_name(msg: Message, state: FSMContext) -> None:
 
 def _parse_gender(text: str, lang: str) -> str | None:
     text = text.strip().casefold()
-    male_words = {"yigit", "парень", "guy", "м", "м.", "yi", "y"}
-    female_words = {"qiz", "девушка", "girl", "ж", "ж.", "q"}
-    if text in male_words or text.startswith(("yigit", "парен", "guy")):
+    male_words = {"парень", "guy", "м", "м.", "男生", "男", "boy", "male", "y"}
+    female_words = {"девушка", "girl", "ж", "ж.", "女生", "女", "female", "q"}
+    if text in male_words or text.startswith(("парен", "guy", "男")):
         return "male"
-    if text in female_words or text.startswith(("qiz", "девуш", "girl")):
+    if text in female_words or text.startswith(("девуш", "girl", "女")):
         return "female"
     return None
 
@@ -52,7 +52,7 @@ def _parse_gender(text: str, lang: str) -> str | None:
 @router.message(Reg.gender, F.text)
 async def reg_gender(msg: Message, state: FSMContext) -> None:
     data = await state.get_data()
-    lang = data.get("lang", "uz")
+    lang = data.get("lang", "ru")
     g = _parse_gender(msg.text or "", lang)
     if g is None:
         await msg.answer(t("ask_gender", lang), reply_markup=kb_gender(lang))
@@ -67,7 +67,7 @@ async def reg_gender(msg: Message, state: FSMContext) -> None:
 @router.message(Reg.age, F.text)
 async def reg_age(msg: Message, state: FSMContext) -> None:
     data = await state.get_data()
-    lang = data.get("lang", "uz")
+    lang = data.get("lang", "ru")
     txt = (msg.text or "").strip()
     if not txt.isdigit() or not (16 <= int(txt) <= 99):
         await msg.answer(t("age_invalid", lang))
@@ -81,11 +81,11 @@ async def reg_age(msg: Message, state: FSMContext) -> None:
 
 def _parse_looking(text: str) -> str | None:
     s = (text or "").casefold()
-    if s.startswith(("yigit", "парн", "guy")):
+    if s.startswith(("парн", "guy", "男")) or "男生" in s:
         return "male"
-    if s.startswith(("qiz", "девуш", "girl")):
+    if s.startswith(("девуш", "girl", "女")) or "女生" in s:
         return "female"
-    if "farq" in s or "равно" in s or "all" in s or "anyone" in s:
+    if "равно" in s or "all" in s or "anyone" in s or "无所谓" in s or "无" in s:
         return "any"
     return None
 
@@ -93,7 +93,7 @@ def _parse_looking(text: str) -> str | None:
 @router.message(Reg.looking_for, F.text)
 async def reg_looking(msg: Message, state: FSMContext) -> None:
     data = await state.get_data()
-    lang = data.get("lang", "uz")
+    lang = data.get("lang", "ru")
     v = _parse_looking(msg.text or "")
     if v is None:
         await msg.answer(t("ask_looking", lang), reply_markup=kb_looking_for(lang))
@@ -108,7 +108,7 @@ async def reg_looking(msg: Message, state: FSMContext) -> None:
 @router.message(Reg.city, F.text)
 async def reg_city(msg: Message, state: FSMContext) -> None:
     data = await state.get_data()
-    lang = data.get("lang", "uz")
+    lang = data.get("lang", "ru")
     city = (msg.text or "").strip()
     if not (1 <= len(city) <= 64):
         await msg.answer(t("city_invalid", lang))
@@ -123,7 +123,7 @@ async def reg_city(msg: Message, state: FSMContext) -> None:
 @router.message(Reg.geo, F.location)
 async def reg_geo(msg: Message, state: FSMContext) -> None:
     data = await state.get_data()
-    lang = data.get("lang", "uz")
+    lang = data.get("lang", "ru")
     await state.update_data(lat=msg.location.latitude, lon=msg.location.longitude)
     await msg.answer(t("ask_bio", lang), reply_markup=kb_skip(lang))
     await state.set_state(Reg.bio)
@@ -132,7 +132,7 @@ async def reg_geo(msg: Message, state: FSMContext) -> None:
 @router.message(Reg.geo, F.text)
 async def reg_geo_skip(msg: Message, state: FSMContext) -> None:
     data = await state.get_data()
-    lang = data.get("lang", "uz")
+    lang = data.get("lang", "ru")
     await state.update_data(lat=None, lon=None)
     await msg.answer(t("ask_bio", lang), reply_markup=kb_skip(lang))
     await state.set_state(Reg.bio)
@@ -143,9 +143,9 @@ async def reg_geo_skip(msg: Message, state: FSMContext) -> None:
 @router.message(Reg.bio, F.text)
 async def reg_bio(msg: Message, state: FSMContext) -> None:
     data = await state.get_data()
-    lang = data.get("lang", "uz")
+    lang = data.get("lang", "ru")
     raw = (msg.text or "").strip()
-    skip_words = {t("btn_skip", lang).lower(), "o'tkazib yuborish", "пропустить", "skip", "-"}
+    skip_words = {t("btn_skip", lang).lower(), "пропустить", "skip", "跳过", "-"}
     bio = "" if raw.lower() in skip_words else raw
     if len(bio) > 500:
         await msg.answer(t("bio_too_long", lang))
@@ -170,7 +170,7 @@ def _normalize_done(text: str, lang: str) -> bool:
 @router.message(Reg.photos, F.photo)
 async def reg_photo(msg: Message, state: FSMContext) -> None:
     data = await state.get_data()
-    lang = data.get("lang", "uz")
+    lang = data.get("lang", "ru")
     photos = list(data.get("photos", []))
     if len(photos) >= MAX_PHOTOS:
         await msg.answer(t("photos_max", lang))
@@ -183,7 +183,7 @@ async def reg_photo(msg: Message, state: FSMContext) -> None:
 @router.message(Reg.photos, F.video)
 async def reg_video(msg: Message, state: FSMContext) -> None:
     data = await state.get_data()
-    lang = data.get("lang", "uz")
+    lang = data.get("lang", "ru")
     photos = list(data.get("photos", []))
     if len(photos) >= MAX_PHOTOS:
         await msg.answer(t("photos_max", lang))
@@ -196,7 +196,7 @@ async def reg_video(msg: Message, state: FSMContext) -> None:
 @router.message(Reg.photos, F.video_note)
 async def reg_video_note(msg: Message, state: FSMContext) -> None:
     data = await state.get_data()
-    lang = data.get("lang", "uz")
+    lang = data.get("lang", "ru")
     photos = list(data.get("photos", []))
     if len(photos) >= MAX_PHOTOS:
         await msg.answer(t("photos_max", lang))
@@ -209,7 +209,7 @@ async def reg_video_note(msg: Message, state: FSMContext) -> None:
 @router.message(Reg.photos, F.text)
 async def reg_photos_done(msg: Message, state: FSMContext, session: AsyncSession) -> None:
     data = await state.get_data()
-    lang = data.get("lang", "uz")
+    lang = data.get("lang", "ru")
     if not _normalize_done(msg.text, lang):
         await msg.answer(t("media_only", lang))
         return

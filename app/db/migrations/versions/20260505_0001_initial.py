@@ -31,7 +31,7 @@ def upgrade() -> None:
         sa.Column("search_radius_km", sa.Integer(), nullable=False, server_default="0"),
         sa.Column("age_min", sa.Integer(), nullable=False, server_default="16"),
         sa.Column("age_max", sa.Integer(), nullable=False, server_default="99"),
-        sa.Column("lang", sa.String(4), nullable=False, server_default="uz"),
+        sa.Column("lang", sa.String(4), nullable=False, server_default="ru"),
         sa.Column("is_active", sa.Boolean(), nullable=False, server_default=sa.true()),
         sa.Column("is_banned", sa.Boolean(), nullable=False, server_default=sa.false()),
         sa.Column("in_chat_with", sa.BigInteger(), nullable=True),

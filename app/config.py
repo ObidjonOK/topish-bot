@@ -32,7 +32,7 @@ class Settings(BaseSettings):
     premium_boost_price: int = Field(29, alias="PREMIUM_BOOST_PRICE")
 
     rate_limit_per_sec: float = Field(0.7, alias="RATE_LIMIT_PER_SEC")
-    default_lang: str = Field("uz", alias="DEFAULT_LANG")
+    default_lang: str = Field("ru", alias="DEFAULT_LANG")
     log_level: str = Field("INFO", alias="LOG_LEVEL")
 
     @field_validator("admin_ids", mode="before")

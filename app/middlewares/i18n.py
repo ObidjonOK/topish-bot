@@ -38,12 +38,12 @@ class I18nMiddleware(BaseMiddleware):
         # Telegram client tilidan ham fallback olishimiz mumkin
         if user_id is None and isinstance(event, (Message, CallbackQuery)):
             client_lang = (event.from_user.language_code or "").lower() if event.from_user else ""
-            if client_lang.startswith("uz"):
-                lang = "uz"
-            elif client_lang.startswith("ru"):
-                lang = "ru"
+            if client_lang.startswith(("zh", "cn")):
+                lang = "zh"
             elif client_lang.startswith("en"):
                 lang = "en"
+            elif client_lang.startswith("ru"):
+                lang = "ru"
 
         data["lang"] = lang
         return await handler(event, data)

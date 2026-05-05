@@ -43,7 +43,7 @@ class User(Base):
     age_max: Mapped[int] = mapped_column(Integer, default=99)
 
     # Til
-    lang: Mapped[str] = mapped_column(String(4), default="uz")
+    lang: Mapped[str] = mapped_column(String(4), default="ru")
 
     # Holat
     is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)

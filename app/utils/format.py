@@ -21,7 +21,7 @@ def is_boosted(user: Optional[User]) -> bool:
     return user.boost_until > datetime.now(timezone.utc)
 
 
-def profile_caption(u: User, viewer: Optional[User] = None, lang: str = "uz") -> str:
+def profile_caption(u: User, viewer: Optional[User] = None, lang: str = "ru") -> str:
     bio = (u.bio or "").strip()
     badge = " 💎" if is_premium(u) else ""
     head = f"<b>{u.name}</b>{badge}, {u.age} — {u.city}"

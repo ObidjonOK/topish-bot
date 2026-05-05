@@ -30,11 +30,11 @@ def get_products() -> dict[PRODUCT, Product]:
 
 
 def product_titles(lang: str) -> dict[PRODUCT, str]:
-    if lang == "uz":
+    if lang == "zh":
         return {
-            "week": "💎 Premium — 1 hafta",
-            "month": "💎 Premium — 1 oy",
-            "boost": "🚀 Boost — 24 soat",
+            "week": "💎 高级会员 — 1 周",
+            "month": "💎 高级会员 — 1 个月",
+            "boost": "🚀 置顶 — 24 小时",
         }
     if lang == "ru":
         return {
@@ -62,9 +62,8 @@ async def send_invoice(
     titles = product_titles(lang)
     title = titles[product.code]
     description = (
-        "Premium subscription for the dating bot."
-        if lang == "en"
-        else "Tanishuv boti uchun Premium obuna." if lang == "uz"
+        "交友机器人高级会员订阅。" if lang == "zh"
+        else "Premium subscription for the dating bot." if lang == "en"
         else "Премиум-подписка для бота знакомств."
     )
 
