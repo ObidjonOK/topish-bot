@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 240" width="800" height="240">
+  <title>Topish — gorizontal logotip</title>
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF6B9D"/>
+      <stop offset="50%" stop-color="#D4537E"/>
+      <stop offset="100%" stop-color="#7F77DD"/>
+    </linearGradient>
+  </defs>
+  <path d="M 130 75 C 92 75, 70 105, 70 138 C 70 184, 130 224, 130 224 C 130 224, 190 184, 190 138 C 190 105, 168 75, 130 75 Z" fill="url(#g)"/>
+  <text x="130" y="173" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="86" font-weight="600" fill="#FFFFFF">T</text>
+  <text x="220" y="170" font-family="Georgia, 'Times New Roman', serif" font-size="92" font-weight="600" fill="#26215C">Topish</text>
+  <path d="M 605 120 C 591 120, 583 132, 583 144 C 583 162, 605 180, 605 180 C 605 180, 627 162, 627 144 C 627 132, 619 120, 605 120 Z" fill="#FF6B9D"/>
+  <path d="M 642 120 C 628 120, 620 132, 620 144 C 620 162, 642 180, 642 180 C 642 180, 664 162, 664 144 C 664 132, 656 120, 642 120 Z" fill="#7F77DD"/>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Topish — bot avatar</title>
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF6B9D"/>
+      <stop offset="50%" stop-color="#D4537E"/>
+      <stop offset="100%" stop-color="#7F77DD"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#g)"/>
+  <path d="M 256 140 C 184 140, 142 198, 142 264 C 142 350, 256 422, 256 422 C 256 422, 370 350, 370 264 C 370 198, 328 140, 256 140 Z" fill="#FFFFFF" opacity="0.96"/>
+  <text x="256" y="316" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="170" font-weight="600" fill="#D4537E">T</text>
+</svg>

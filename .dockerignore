@@ -1,0 +1,17 @@
+__pycache__
+*.pyc
+*.pyo
+.venv
+venv
+.env
+.env.*
+!.env.example
+*.db
+*.sqlite*
+.git
+.gitignore
+.idea
+.vscode
+README.md
+deploy/
+bot.legacy.py

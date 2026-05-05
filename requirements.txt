@@ -1,0 +1,9 @@
+aiogram>=3.13
+SQLAlchemy[asyncio]>=2.0.30
+asyncpg>=0.29
+aiosqlite>=0.20
+alembic>=1.13
+pydantic>=2.7
+pydantic-settings>=2.3
+python-dotenv>=1.0
+cachetools>=5.3

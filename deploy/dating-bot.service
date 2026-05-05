@@ -1,0 +1,26 @@
+[Unit]
+Description=Dating Telegram Bot
+After=network.target postgresql.service
+Wants=postgresql.service
+
+[Service]
+Type=simple
+User=dating
+Group=dating
+WorkingDirectory=/opt/dating-bot
+EnvironmentFile=/opt/dating-bot/.env
+ExecStart=/opt/dating-bot/venv/bin/python /opt/dating-bot/bot.py
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+# Xavfsizlik chegaralash (sandbox)
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/opt/dating-bot
+
+[Install]
+WantedBy=multi-user.target

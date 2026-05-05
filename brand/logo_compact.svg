@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 120" width="320" height="120">
+  <title>Topish — kompakt logotip</title>
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF6B9D"/>
+      <stop offset="50%" stop-color="#D4537E"/>
+      <stop offset="100%" stop-color="#7F77DD"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="120" rx="60" fill="url(#g)"/>
+  <path d="M 80 35 C 64 35, 54 49, 54 63 C 54 83, 80 102, 80 102 C 80 102, 106 83, 106 63 C 106 49, 96 35, 80 35 Z" fill="#FFFFFF"/>
+  <text x="80" y="79" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-weight="600" fill="#D4537E">T</text>
+  <text x="195" y="78" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="46" font-weight="600" fill="#FFFFFF">Topish</text>
+</svg>
