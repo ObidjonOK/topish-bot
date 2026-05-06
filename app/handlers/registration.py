@@ -40,11 +40,11 @@ async def reg_name(msg: Message, state: FSMContext) -> None:
 
 def _parse_gender(text: str, lang: str) -> str | None:
     text = text.strip().casefold()
-    male_words = {"парень", "guy", "м", "м.", "男生", "男", "boy", "male", "y"}
-    female_words = {"девушка", "girl", "ж", "ж.", "女生", "女", "female", "q"}
-    if text in male_words or text.startswith(("парен", "guy", "男")):
+    male_words = {"парень", "guy", "м", "м.", "boy", "male", "y"}
+    female_words = {"девушка", "girl", "ж", "ж.", "female", "q"}
+    if text in male_words or text.startswith(("парен", "guy")):
         return "male"
-    if text in female_words or text.startswith(("девуш", "girl", "女")):
+    if text in female_words or text.startswith(("девуш", "girl")):
         return "female"
     return None
 
@@ -81,11 +81,11 @@ async def reg_age(msg: Message, state: FSMContext) -> None:
 
 def _parse_looking(text: str) -> str | None:
     s = (text or "").casefold()
-    if s.startswith(("парн", "guy", "男")) or "男生" in s:
+    if s.startswith(("парн", "guy")):
         return "male"
-    if s.startswith(("девуш", "girl", "女")) or "女生" in s:
+    if s.startswith(("девуш", "girl")):
         return "female"
-    if "равно" in s or "all" in s or "anyone" in s or "无所谓" in s or "无" in s:
+    if "равно" in s or "all" in s or "anyone" in s:
         return "any"
     return None
 
@@ -145,7 +145,7 @@ async def reg_bio(msg: Message, state: FSMContext) -> None:
     data = await state.get_data()
     lang = data.get("lang", "ru")
     raw = (msg.text or "").strip()
-    skip_words = {t("btn_skip", lang).lower(), "пропустить", "skip", "跳过", "-"}
+    skip_words = {t("btn_skip", lang).lower(), "пропустить", "skip", "-"}
     bio = "" if raw.lower() in skip_words else raw
     if len(bio) > 500:
         await msg.answer(t("bio_too_long", lang))

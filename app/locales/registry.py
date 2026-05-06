@@ -1,13 +1,12 @@
-"""Translation registry — loads all locales and provides t()."""
+"""Translation registry — loads RU + EN locales and provides t()."""
 from __future__ import annotations
 
 from app.config import settings
-from app.locales import en, ru, zh
+from app.locales import en, ru
 
 LANGS = {
     "ru": ru.TEXTS,
     "en": en.TEXTS,
-    "zh": zh.TEXTS,
 }
 
 

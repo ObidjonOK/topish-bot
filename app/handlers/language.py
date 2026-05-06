@@ -23,7 +23,7 @@ async def cmd_lang(msg: Message) -> None:
 @router.callback_query(F.data.startswith("lang:"))
 async def pick_lang(call: CallbackQuery, state: FSMContext, session: AsyncSession) -> None:
     new_lang = call.data.split(":", 1)[1]
-    if new_lang not in ("ru", "en", "zh"):
+    if new_lang not in ("ru", "en"):
         await call.answer()
         return
 

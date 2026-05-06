@@ -139,7 +139,6 @@ def kb_lang_inline() -> InlineKeyboardMarkup:
             [
                 InlineKeyboardButton(text="🇷🇺 Русский", callback_data="lang:ru"),
                 InlineKeyboardButton(text="🇬🇧 English", callback_data="lang:en"),
-                InlineKeyboardButton(text="🇨🇳 中文", callback_data="lang:zh"),
             ]
         ]
     )
