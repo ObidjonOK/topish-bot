@@ -1,7 +1,7 @@
 """Admin komandalari."""
 from __future__ import annotations
 
-from aiogram import F, Router
+from aiogram import Bot, F, Router
 from aiogram.filters import Command
 from aiogram.types import Message
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -94,6 +94,67 @@ async def cmd_show(msg: Message, session: AsyncSession) -> None:
         else:
             await msg.answer_photo(p.file_id, caption=cap)
     else:
+        await msg.answer(cap)
+
+
+@router.message(Command("list"))
+async def cmd_list(msg: Message, session: AsyncSession) -> None:
+    """Oxirgi 20 ta foydalanuvchi ro'yxati."""
+    if not _is_admin(msg.from_user.id):
+        return
+    parts = (msg.text or "").split()
+    offset = 0
+    if len(parts) == 2 and parts[1].isdigit():
+        offset = int(parts[1])
+    users = await repo.list_recent_users(session, limit=20, offset=offset)
+    if not users:
+        await msg.answer("Bo'sh.")
+        return
+    lines = ["📋 Foydalanuvchilar (oxirgi {} ta, offset {}):".format(len(users), offset), ""]
+    for i, u in enumerate(users, start=1 + offset):
+        gender = "👨" if u.gender == "male" else "👩"
+        prem = "💎" if is_premium(u) else ""
+        ban = "🚫" if u.is_banned else ""
+        lines.append(
+            f"{i}. {gender} <b>{u.name}</b>, {u.age} — {u.city} {prem}{ban}\n"
+            f"   <code>/show {u.tg_id}</code> · {u.created_at:%Y-%m-%d}"
+        )
+    lines.append("")
+    lines.append(f"Keyingi sahifa: <code>/list {offset + 20}</code>")
+    await msg.answer("\n".join(lines))
+
+
+@router.message(Command("recent"))
+async def cmd_recent(msg: Message, bot: Bot, session: AsyncSession) -> None:
+    """Oxirgi 5 ta anketani foto bilan ko'rsatadi."""
+    if not _is_admin(msg.from_user.id):
+        return
+    users = await repo.list_recent_users(session, limit=5)
+    if not users:
+        await msg.answer("Bo'sh.")
+        return
+    await msg.answer(f"🆕 Oxirgi {len(users)} ta anketa:")
+    for u in users:
+        photos = await repo.get_photos(session, u.tg_id)
+        gender = "👨" if u.gender == "male" else "👩"
+        prem = " 💎" if is_premium(u) else ""
+        ban = " 🚫" if u.is_banned else ""
+        cap = (
+            f"{gender} <b>{u.name}</b>{prem}{ban}, {u.age} — {u.city}\n"
+            f"tg_id: <code>{u.tg_id}</code>\n"
+            f"lang: {u.lang} | ro'yxatdan: {u.created_at:%Y-%m-%d %H:%M}\n"
+            f"bio: {u.bio or '—'}"
+        )
+        if photos:
+            p = photos[0]
+            try:
+                if p.media_type == "video":
+                    await bot.send_video(msg.chat.id, p.file_id, caption=cap)
+                else:
+                    await bot.send_photo(msg.chat.id, p.file_id, caption=cap)
+                continue
+            except Exception:
+                pass
         await msg.answer(cap)
 
 

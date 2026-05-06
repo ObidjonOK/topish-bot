@@ -101,6 +101,17 @@ async def has_mutual_like(s: AsyncSession, a: int, b: int) -> bool:
     return ab in ("like", "super") and ba in ("like", "super")
 
 
+async def list_recent_users(s: AsyncSession, limit: int = 20, offset: int = 0) -> list[User]:
+    """Oxirgi ro'yxatdan o'tgan foydalanuvchilar (admin uchun)."""
+    res = await s.execute(
+        select(User)
+        .order_by(User.created_at.desc())
+        .limit(limit)
+        .offset(offset)
+    )
+    return list(res.scalars().all())
+
+
 async def count_active_users(s: AsyncSession) -> int:
     """Aktiv (ban qilinmagan) foydalanuvchilar soni."""
     res = await s.execute(
