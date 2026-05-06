@@ -1,6 +1,6 @@
 """English texts."""
 TEXTS = {
-    "lang_choose": "Choose your language / Tilni tanlang / Выберите язык",
+    "lang_choose": "Choose your language / Выберите язык",
     "lang_set": "✅ Language set to English.",
     "back_to_menu": "⏹ Menu",
 
@@ -111,4 +111,10 @@ TEXTS = {
     "profile_off": "Profile paused — others won't see you. /start to resume.",
 
     "too_fast": "⏳ Slow down please.",
+
+    "daily_limit_reached": (
+        "🚫 Daily limit reached — {limit} profiles.\n"
+        "Resets at midnight UTC.\n\n"
+        "💎 Premium — unlimited swipes and see who liked you."
+    ),
 }

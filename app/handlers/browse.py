@@ -20,6 +20,7 @@ from app.keyboards import kb_browse, kb_main, kb_match_inline
 from app.locales import LANGS, t
 from app.services.matching import next_candidate
 from app.states import Browse, Complain
+from app.keyboards import kb_premium_inline
 from app.utils.format import is_premium, profile_caption
 
 router = Router(name="browse")
@@ -114,10 +115,29 @@ async def react(
 
     kind = "like" if msg.text == "❤️" else "dislike"
 
-    # Premium bo'lmasa kunlik like cheklovini joriy qilish mumkin (placeholder)
     viewer = await repo.get_user(session, msg.from_user.id)
     if viewer is None:
         return
+
+    cur_lang = viewer.lang or lang
+
+    # Premium bo'lmasa kunlik limit
+    if not is_premium(viewer):
+        already = await repo.reactions_today(session, viewer.tg_id)
+        if already >= settings.free_daily_views:
+            from app.services.payments import get_products
+
+            prices = {
+                "week": settings.premium_price_week,
+                "month": settings.premium_price_month,
+                "boost": settings.premium_boost_price,
+            }
+            await msg.answer(
+                t("daily_limit_reached", cur_lang, limit=settings.free_daily_views),
+                reply_markup=kb_premium_inline(cur_lang, prices),
+            )
+            await state.clear()
+            return
 
     await repo.add_reaction(session, viewer.tg_id, int(target), kind)
 

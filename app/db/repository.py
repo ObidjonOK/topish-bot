@@ -101,6 +101,17 @@ async def has_mutual_like(s: AsyncSession, a: int, b: int) -> bool:
     return ab in ("like", "super") and ba in ("like", "super")
 
 
+async def reactions_today(s: AsyncSession, user_id: int) -> int:
+    """Bugun (UTC) shu foydalanuvchi tomonidan qilingan reaksiyalar soni."""
+    today_start = datetime.now(timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0)
+    res = await s.execute(
+        select(func.count())
+        .select_from(Reaction)
+        .where(Reaction.from_id == user_id, Reaction.created_at >= today_start)
+    )
+    return int(res.scalar_one() or 0)
+
+
 async def likers_of(s: AsyncSession, user_id: int) -> list[int]:
     """Bu foydalanuvchini like bosgan, lekin u hali javob bermagan kishilar.
 
