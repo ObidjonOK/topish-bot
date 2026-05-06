@@ -135,10 +135,6 @@ def kb_match_inline(partner_id: int, lang: str) -> InlineKeyboardMarkup:
         inline_keyboard=[
             [
                 InlineKeyboardButton(
-                    text=t("btn_message", lang),
-                    callback_data=f"chat:start:{partner_id}",
-                ),
-                InlineKeyboardButton(
                     text=t("match_direct", lang),
                     url=f"tg://user?id={partner_id}",
                 ),
