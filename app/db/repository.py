@@ -253,7 +253,11 @@ async def extend_premium(s: AsyncSession, tg_id: int, days: int) -> datetime:
     if user is None:
         raise ValueError("user not found")
     now = datetime.now(timezone.utc)
-    base = user.premium_until if user.premium_until and user.premium_until > now else now
+    cur = user.premium_until
+    # SQLite naive datetime ni aware ga aylantiramiz
+    if cur is not None and cur.tzinfo is None:
+        cur = cur.replace(tzinfo=timezone.utc)
+    base = cur if (cur and cur > now) else now
     new = base + timedelta(days=days)
     user.premium_until = new
     return new

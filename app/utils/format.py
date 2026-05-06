@@ -9,16 +9,23 @@ from app.locales import t
 from app.utils.geo import distance_km
 
 
+def _ensure_aware(dt: datetime) -> datetime:
+    """SQLite naive datetime ni UTC bilan aware ga aylantiradi."""
+    if dt.tzinfo is None:
+        return dt.replace(tzinfo=timezone.utc)
+    return dt
+
+
 def is_premium(user: Optional[User]) -> bool:
     if not user or not user.premium_until:
         return False
-    return user.premium_until > datetime.now(timezone.utc)
+    return _ensure_aware(user.premium_until) > datetime.now(timezone.utc)
 
 
 def is_boosted(user: Optional[User]) -> bool:
     if not user or not user.boost_until:
         return False
-    return user.boost_until > datetime.now(timezone.utc)
+    return _ensure_aware(user.boost_until) > datetime.now(timezone.utc)
 
 
 def profile_caption(u: User, viewer: Optional[User] = None, lang: str = "ru") -> str:
