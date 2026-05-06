@@ -117,4 +117,5 @@ TEXTS = {
         "Resets at midnight UTC.\n\n"
         "💎 Premium — unlimited swipes and see who liked you."
     ),
+    "users_count": "👥 We already have {count} users",
 }

@@ -101,6 +101,16 @@ async def has_mutual_like(s: AsyncSession, a: int, b: int) -> bool:
     return ab in ("like", "super") and ba in ("like", "super")
 
 
+async def count_active_users(s: AsyncSession) -> int:
+    """Aktiv (ban qilinmagan) foydalanuvchilar soni."""
+    res = await s.execute(
+        select(func.count())
+        .select_from(User)
+        .where(User.is_banned.is_(False))
+    )
+    return int(res.scalar_one() or 0)
+
+
 async def reactions_today(s: AsyncSession, user_id: int) -> int:
     """Bugun (UTC) shu foydalanuvchi tomonidan qilingan reaksiyalar soni."""
     today_start = datetime.now(timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0)
