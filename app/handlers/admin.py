@@ -82,6 +82,7 @@ async def cmd_show(msg: Message, session: AsyncSession) -> None:
     cap = (
         f"<b>{user.name}</b>, {user.age} — {user.city}\n"
         f"tg_id: <code>{user.tg_id}</code>\n"
+        f'<a href="tg://user?id={user.tg_id}">💬 Foydalanuvchiga yozish</a>\n'
         f"banned: {user.is_banned} | active: {user.is_active}\n"
         f"premium: {is_premium(user)}\n"
         f"open complaints: {open_c}\n"
@@ -122,9 +123,11 @@ async def cmd_list(msg: Message, session: AsyncSession) -> None:
                 created = "?"
             name = (u.name or "—").replace("<", "&lt;").replace(">", "&gt;")
             city = (u.city or "—").replace("<", "&lt;").replace(">", "&gt;")
+            # Bosiladigan havola — Telegram chatini ochadi
+            link = f'<a href="tg://user?id={u.tg_id}">💬 yozish</a>'
             lines.append(
                 f"{i}. {gender} <b>{name}</b>, {u.age} — {city}{prem}{ban}\n"
-                f"   <code>/show {u.tg_id}</code> · {created}"
+                f"   {link} · <code>/show {u.tg_id}</code> · {created}"
             )
         lines.append("")
         lines.append(f"Keyingi: <code>/list {offset + 20}</code>")
@@ -158,6 +161,7 @@ async def cmd_recent(msg: Message, bot: Bot, session: AsyncSession) -> None:
         cap = (
             f"{gender} <b>{u.name}</b>{prem}{ban}, {u.age} — {u.city}\n"
             f"tg_id: <code>{u.tg_id}</code>\n"
+            f'<a href="tg://user?id={u.tg_id}">💬 Yozish</a>\n'
             f"lang: {u.lang} | ro'yxatdan: {created}\n"
             f"bio: {u.bio or '—'}"
         )
