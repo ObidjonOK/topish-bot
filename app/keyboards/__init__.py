@@ -9,6 +9,7 @@ from .builders import (  # noqa: F401
     kb_looking_for,
     kb_main,
     kb_match_inline,
+    kb_phone_request,
     kb_premium_inline,
     kb_skip,
 )

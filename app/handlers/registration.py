@@ -13,6 +13,7 @@ from app.keyboards import (
     kb_geo_request,
     kb_looking_for,
     kb_main,
+    kb_phone_request,
     kb_skip,
 )
 from app.locales import t
@@ -32,8 +33,29 @@ async def reg_name(msg: Message, state: FSMContext) -> None:
         await msg.answer(t("name_too_long", lang))
         return
     await state.update_data(name=name)
+    await msg.answer(t("ask_phone", lang), reply_markup=kb_phone_request(lang))
+    await state.set_state(Reg.phone)
+
+
+@router.message(Reg.phone, F.contact)
+async def reg_phone(msg: Message, state: FSMContext) -> None:
+    data = await state.get_data()
+    lang = data.get("lang", "ru")
+    # Faqat o'z raqamini qabul qilamiz (sharing other people emas)
+    if msg.contact.user_id and msg.contact.user_id != msg.from_user.id:
+        await msg.answer(t("phone_required", lang), reply_markup=kb_phone_request(lang))
+        return
+    phone = msg.contact.phone_number
+    await state.update_data(phone=phone)
     await msg.answer(t("ask_gender", lang), reply_markup=kb_gender(lang))
     await state.set_state(Reg.gender)
+
+
+@router.message(Reg.phone)
+async def reg_phone_invalid(msg: Message, state: FSMContext) -> None:
+    data = await state.get_data()
+    lang = data.get("lang", "ru")
+    await msg.answer(t("phone_required", lang), reply_markup=kb_phone_request(lang))
 
 
 # ─── Jinsi ───────────────────────────────────────────────────────────────────
@@ -221,6 +243,7 @@ async def reg_photos_done(msg: Message, state: FSMContext, session: AsyncSession
     user_data = {
         "tg_id": msg.from_user.id,
         "name": data["name"],
+        "phone": data.get("phone"),
         "age": data["age"],
         "gender": data["gender"],
         "looking_for": data["looking_for"],

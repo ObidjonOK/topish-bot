@@ -8,6 +8,7 @@ class Lang(StatesGroup):
 
 class Reg(StatesGroup):
     name = State()
+    phone = State()
     gender = State()
     age = State()
     looking_for = State()

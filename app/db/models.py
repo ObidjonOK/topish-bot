@@ -27,6 +27,7 @@ class User(Base):
 
     tg_id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
     name: Mapped[str] = mapped_column(String(64), nullable=False)
+    phone: Mapped[Optional[str]] = mapped_column(String(20), default=None)
     age: Mapped[int] = mapped_column(Integer, nullable=False)
     gender: Mapped[str] = mapped_column(String(8), nullable=False)        # 'male'|'female'
     looking_for: Mapped[str] = mapped_column(String(8), nullable=False)   # 'male'|'female'|'any'

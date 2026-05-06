@@ -118,4 +118,8 @@ TEXTS = {
         "💎 Premium — unlimited swipes and see who liked you."
     ),
     "users_count": "👥 We already have {count} users",
+    "ask_phone": "📱 Share your phone number — required for registration.",
+    "btn_share_phone": "📱 Share my number",
+    "phone_required": "Phone is required. Tap «📱 Share my number».",
+    "match_direct": "📱 Direct chat",
 }

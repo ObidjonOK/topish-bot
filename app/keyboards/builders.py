@@ -63,6 +63,16 @@ def kb_skip(lang: str) -> ReplyKeyboardMarkup:
     )
 
 
+def kb_phone_request(lang: str) -> ReplyKeyboardMarkup:
+    return ReplyKeyboardMarkup(
+        keyboard=[
+            [KeyboardButton(text=t("btn_share_phone", lang), request_contact=True)],
+        ],
+        resize_keyboard=True,
+        one_time_keyboard=True,
+    )
+
+
 def kb_geo_request(lang: str) -> ReplyKeyboardMarkup:
     return ReplyKeyboardMarkup(
         keyboard=[
@@ -127,7 +137,11 @@ def kb_match_inline(partner_id: int, lang: str) -> InlineKeyboardMarkup:
                 InlineKeyboardButton(
                     text=t("btn_message", lang),
                     callback_data=f"chat:start:{partner_id}",
-                )
+                ),
+                InlineKeyboardButton(
+                    text=t("match_direct", lang),
+                    url=f"tg://user?id={partner_id}",
+                ),
             ]
         ]
     )
