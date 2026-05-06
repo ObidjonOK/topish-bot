@@ -102,26 +102,38 @@ async def cmd_list(msg: Message, session: AsyncSession) -> None:
     """Oxirgi 20 ta foydalanuvchi ro'yxati."""
     if not _is_admin(msg.from_user.id):
         return
-    parts = (msg.text or "").split()
-    offset = 0
-    if len(parts) == 2 and parts[1].isdigit():
-        offset = int(parts[1])
-    users = await repo.list_recent_users(session, limit=20, offset=offset)
-    if not users:
-        await msg.answer("Bo'sh.")
-        return
-    lines = ["📋 Foydalanuvchilar (oxirgi {} ta, offset {}):".format(len(users), offset), ""]
-    for i, u in enumerate(users, start=1 + offset):
-        gender = "👨" if u.gender == "male" else "👩"
-        prem = "💎" if is_premium(u) else ""
-        ban = "🚫" if u.is_banned else ""
-        lines.append(
-            f"{i}. {gender} <b>{u.name}</b>, {u.age} — {u.city} {prem}{ban}\n"
-            f"   <code>/show {u.tg_id}</code> · {u.created_at:%Y-%m-%d}"
-        )
-    lines.append("")
-    lines.append(f"Keyingi sahifa: <code>/list {offset + 20}</code>")
-    await msg.answer("\n".join(lines))
+    try:
+        parts = (msg.text or "").split()
+        offset = 0
+        if len(parts) == 2 and parts[1].isdigit():
+            offset = int(parts[1])
+        users = await repo.list_recent_users(session, limit=20, offset=offset)
+        if not users:
+            await msg.answer("Bo'sh.")
+            return
+        lines = [f"📋 Foydalanuvchilar ({len(users)} ta, offset {offset}):", ""]
+        for i, u in enumerate(users, start=1 + offset):
+            gender = "👨" if u.gender == "male" else "👩"
+            prem = " 💎" if is_premium(u) else ""
+            ban = " 🚫" if u.is_banned else ""
+            try:
+                created = u.created_at.strftime("%Y-%m-%d") if hasattr(u.created_at, "strftime") else str(u.created_at)[:10]
+            except Exception:
+                created = "?"
+            name = (u.name or "—").replace("<", "&lt;").replace(">", "&gt;")
+            city = (u.city or "—").replace("<", "&lt;").replace(">", "&gt;")
+            lines.append(
+                f"{i}. {gender} <b>{name}</b>, {u.age} — {city}{prem}{ban}\n"
+                f"   <code>/show {u.tg_id}</code> · {created}"
+            )
+        lines.append("")
+        lines.append(f"Keyingi: <code>/list {offset + 20}</code>")
+        text = "\n".join(lines)
+        if len(text) > 4000:
+            text = text[:4000] + "\n…"
+        await msg.answer(text)
+    except Exception as e:
+        await msg.answer(f"❌ Xato: {type(e).__name__}: {e}")
 
 
 @router.message(Command("recent"))
@@ -139,10 +151,14 @@ async def cmd_recent(msg: Message, bot: Bot, session: AsyncSession) -> None:
         gender = "👨" if u.gender == "male" else "👩"
         prem = " 💎" if is_premium(u) else ""
         ban = " 🚫" if u.is_banned else ""
+        try:
+            created = u.created_at.strftime("%Y-%m-%d %H:%M") if hasattr(u.created_at, "strftime") else str(u.created_at)[:16]
+        except Exception:
+            created = "?"
         cap = (
             f"{gender} <b>{u.name}</b>{prem}{ban}, {u.age} — {u.city}\n"
             f"tg_id: <code>{u.tg_id}</code>\n"
-            f"lang: {u.lang} | ro'yxatdan: {u.created_at:%Y-%m-%d %H:%M}\n"
+            f"lang: {u.lang} | ro'yxatdan: {created}\n"
             f"bio: {u.bio or '—'}"
         )
         if photos:
